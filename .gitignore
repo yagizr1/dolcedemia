@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.DS_Store
+tmp_extract
+*.log
+.env
+.env.local

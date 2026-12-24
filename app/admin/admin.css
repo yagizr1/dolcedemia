@@ -1,0 +1,182 @@
+body.admin-body,
+.admin-login,
+.admin-shell {
+  font-family: "Outfit", sans-serif;
+  color: #2a1c16;
+}
+
+body.admin-body {
+  background: #f4ede3;
+  margin: 0;
+}
+
+.admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top, rgba(196, 165, 116, 0.28), transparent 42%),
+    #f4ede3;
+}
+
+.admin-card,
+.admin-panel,
+.admin-stats div,
+.admin-table article {
+  background: #fffdf9;
+  border: 1px solid rgba(44, 26, 20, 0.12);
+  box-shadow: 0 18px 40px rgba(26, 16, 12, 0.08);
+}
+
+.admin-card {
+  width: min(420px, 100%);
+  padding: 32px 26px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.admin-card img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 14px;
+  border: 2px solid #c4a574;
+}
+
+.admin-card h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.4rem;
+  font-weight: 500;
+}
+
+.admin-card p { color: #7a6558; margin: 6px 0 18px; }
+
+.admin-card label,
+.admin-field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+}
+
+.admin-card input,
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  border: 1px solid rgba(44, 26, 20, 0.16);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font: inherit;
+  background: #faf6f0;
+}
+
+.admin-card button,
+.admin-save,
+.admin-top-actions button,
+.admin-tabs button,
+.admin-layout aside button,
+.admin-table button,
+.admin-ghost,
+.admin-upload {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-card button,
+.admin-save {
+  background: #2c1a14;
+  color: #f4ede3;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.admin-error { color: #8a2d2d; margin: 8px 0; }
+
+.admin-shell { min-height: 100vh; padding: 18px; }
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.admin-top strong {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.admin-top span { color: #7a6558; }
+
+.admin-top-actions { display: flex; gap: 8px; align-items: center; }
+.admin-top-actions a,
+.admin-top-actions button {
+  background: #2c1a14;
+  color: #f4ede3;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.admin-tabs, .admin-layout aside { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.admin-tabs button, .admin-layout aside button, .admin-ghost, .admin-upload, .admin-table button {
+  background: #e8ddd0;
+  color: #2c1a14;
+}
+.admin-tabs button.active, .admin-layout aside button.active {
+  background: #c4a574;
+}
+
+.admin-status {
+  margin-bottom: 12px;
+  color: #4a3228;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.admin-layout aside {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.admin-panel { padding: 18px; border-radius: 20px; }
+.admin-panel h3 { margin: 18px 0 10px; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 500; }
+.admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.admin-block { padding: 12px; border: 1px solid rgba(44, 26, 20, 0.1); border-radius: 16px; margin-bottom: 12px; }
+.admin-image img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; border: 2px solid #c4a574; margin-bottom: 8px; }
+.admin-upload { display: inline-block; margin-bottom: 8px; }
+
+.admin-finance { display: grid; gap: 14px; }
+.admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.admin-stats div { padding: 16px; border-radius: 18px; }
+.admin-stats span { color: #7a6558; display: block; }
+.admin-stats strong { font-size: 1.4rem; }
+.admin-table { display: grid; gap: 10px; }
+.admin-table article {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+.admin-table p { color: #7a6558; margin-top: 4px; }
+.admin-table-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+  .admin-layout, .admin-row, .admin-stats { grid-template-columns: 1fr; }
+  .admin-table article { flex-direction: column; }
+}
