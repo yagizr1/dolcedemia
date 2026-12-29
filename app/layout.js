@@ -5,8 +5,12 @@ export const viewport = {
 };
 
 export const metadata = {
+  metadataBase: new URL("https://dolcedemia.com"),
   title: "Dolce de Mia | Chocolate & Coffee — Sakarya / Korucuk",
-  description: "Dolce de Mia — Çikolatanın en tatlı hali, eşsiz kahve lezzeti. Sakarya Korucuk'ta modern chocolate & coffee deneyimi.",
+  description: "Dolce de Mia — Çikolatanın en tatlı hali, eşsiz kahve lezzeti. Sakarya Korucuk'ta modern chocolate & coffee deneyimi. Her gün 09:00 – 00:00.",
+  alternates: {
+    canonical: "/"
+  },
   icons: {
     icon: [
       { url: "/assets/favicon-32.png?v=2", type: "image/png", sizes: "32x32" },

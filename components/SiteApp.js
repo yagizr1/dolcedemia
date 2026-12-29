@@ -1,21 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { MenuCard } from "@/components/MenuBits";
 
 function isExternal(href) {
   return /^https?:\/\//i.test(href || "");
-}
-
-function MenuCard({ item }) {
-  return (
-    <article className="menu-item">
-      <div>
-        <h3>{item.name}</h3>
-        <p>{item.desc}</p>
-      </div>
-      <div className="price">{item.price}</div>
-    </article>
-  );
 }
 
 export default function SiteApp({ site }) {
@@ -29,7 +18,9 @@ export default function SiteApp({ site }) {
   const galleryStageRef = useRef(null);
   const pillarTrackRef = useRef(null);
   const galleryTimer = useRef(null);
+  const galleryIndexRef = useRef(0);
   const touchX = useRef(0);
+  galleryIndexRef.current = galleryIndex;
 
   const featured = useMemo(
     () =>
@@ -41,8 +32,9 @@ export default function SiteApp({ site }) {
 
   const activeCategory = (menu.categories || []).find((cat) => cat.id === filter);
   const visibleItems = (menu.items || [])
-    .filter((item) => item.cat === filter)
+    .filter((item) => (filter ? item.cat === filter : false))
     .filter((item) => (item.name + " " + item.desc).toLocaleLowerCase("tr").includes((query || "").toLocaleLowerCase("tr")));
+  const showingItems = Boolean(filter);
 
   const marqueeItems = [...(site.marquee || []), ...(site.marquee || [])];
 
@@ -176,7 +168,6 @@ export default function SiteApp({ site }) {
   }, [site.pillars.items]);
 
   useEffect(() => {
-    showGallery(0);
     startGallery();
     const stage = galleryStageRef.current;
     const onKey = (event) => {
@@ -185,15 +176,15 @@ export default function SiteApp({ site }) {
       const rect = stage.getBoundingClientRect();
       const inView = rect.top < window.innerHeight * 0.85 && rect.bottom > 80;
       if (!inView) return;
-      if (event.key === "ArrowRight") showGallery(galleryIndex + 1);
-      if (event.key === "ArrowLeft") showGallery(galleryIndex - 1);
+      if (event.key === "ArrowRight") showGallery(galleryIndexRef.current + 1);
+      if (event.key === "ArrowLeft") showGallery(galleryIndexRef.current - 1);
     };
     document.addEventListener("keydown", onKey);
     return () => {
       stopGallery();
       document.removeEventListener("keydown", onKey);
     };
-  }, [site.gallery.slides.length, galleryIndex]);
+  }, [site.gallery.slides.length]);
 
   useEffect(() => {
     const fitMapFrame = () => {
@@ -238,8 +229,12 @@ export default function SiteApp({ site }) {
   }, []);
 
   useEffect(() => {
+    const openFromHash = () => {
+      setMenuOpen(true);
+      document.body.classList.add("menu-open");
+    };
     const onHash = () => {
-      if (location.hash === "#tam-menu") openFullMenu();
+      if (location.hash === "#tam-menu") openFromHash();
       else if (menuOpen) closeFullMenu();
     };
     const onKey = (event) => {
@@ -250,7 +245,7 @@ export default function SiteApp({ site }) {
     };
     window.addEventListener("hashchange", onHash);
     document.addEventListener("keydown", onKey);
-    if (location.hash === "#tam-menu") openFullMenu();
+    if (location.hash === "#tam-menu") openFromHash();
     return () => {
       window.removeEventListener("hashchange", onHash);
       document.removeEventListener("keydown", onKey);
@@ -397,11 +392,11 @@ export default function SiteApp({ site }) {
         </div>
       </section>
 
-      <div className={`menu-full${menuOpen ? " open" : ""}${filter ? " category-open" : ""}`} id="fullMenu" aria-hidden={menuOpen ? "false" : "true"}>
+      <div className={`menu-full${menuOpen ? " open" : ""}${showingItems ? " category-open" : ""}`} id="fullMenu" aria-hidden={menuOpen ? "false" : "true"}>
         <div className="menu-full-shell">
           <div className="menu-full-top">
             <div>
-              <button className="menu-back" id="menuBack" type="button" hidden={!filter} onClick={showCategoryHome}>
+              <button className="menu-back" id="menuBack" type="button" hidden={!showingItems} onClick={showCategoryHome}>
                 {menu.backLabel}
               </button>
               <div className="eyebrow">{menu.fullEyebrow}</div>
@@ -414,7 +409,7 @@ export default function SiteApp({ site }) {
               ✕
             </button>
           </div>
-          <div className="menu-cats" id="menuCategories" hidden={Boolean(filter)}>
+          <div className="menu-cats" id="menuCategories" hidden={showingItems}>
             {(menu.categories || []).map((cat) => {
               const count = (menu.items || []).filter((item) => item.cat === cat.id).length;
               return (
@@ -429,7 +424,19 @@ export default function SiteApp({ site }) {
               );
             })}
           </div>
-          <div id="menuCategoryView" hidden={!filter}>
+          <div id="menuCategoryView" hidden={!showingItems}>
+            <div className="menu-cat-chips" role="group" aria-label="Kategori filtresi">
+              {(menu.categories || []).map((cat) => (
+                <button
+                  type="button"
+                  key={cat.id}
+                  className={`allergen-chip${filter === cat.id ? " active" : ""}`}
+                  onClick={() => openCategory(cat.id)}
+                >
+                  {cat.title}
+                </button>
+              ))}
+            </div>
             <div className="menu-toolbar">
               <input
                 className="menu-search"
@@ -442,13 +449,12 @@ export default function SiteApp({ site }) {
             </div>
             <div className="menu-grid" id="menuGrid">
               {visibleItems.length ? (
-                visibleItems.map((item) => <MenuCard key={item.name} item={item} />)
+                visibleItems.map((item) => <MenuCard key={item.id || item.name} item={item} />)
               ) : (
                 <p className="muted">{menu.emptySearch}</p>
               )}
             </div>
           </div>
-          <p className="menu-note">{menu.note}</p>
         </div>
       </div>
 

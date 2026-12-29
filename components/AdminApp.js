@@ -311,6 +311,18 @@ export default function AdminApp() {
                     <Field label="Ad" value={item.name} onChange={(value) => update(`menu.items.${index}.name`, value)} />
                     <Field label="Açıklama" value={item.desc} onChange={(value) => update(`menu.items.${index}.desc`, value)} />
                     <Field label="Fiyat" value={item.price} onChange={(value) => update(`menu.items.${index}.price`, value)} />
+                    <Field label="Gramaj / hacim" value={item.gramaj} onChange={(value) => update(`menu.items.${index}.gramaj`, value)} />
+                    <Field label="Porsiyon" value={item.portion} onChange={(value) => update(`menu.items.${index}.portion`, value)} />
+                    <Field
+                      label="Alerjenler"
+                      value={Array.isArray(item.allergens) ? item.allergens.join(", ") : ""}
+                      onChange={(value) =>
+                        update(
+                          `menu.items.${index}.allergens`,
+                          value.trim() ? value.split(",").map((part) => part.trim()).filter(Boolean) : null
+                        )
+                      }
+                    />
                     <button
                       type="button"
                       className="admin-ghost"
@@ -324,7 +336,7 @@ export default function AdminApp() {
                   type="button"
                   className="admin-ghost"
                   onClick={() =>
-                    update("menu.items", [...site.menu.items, { cat: site.menu.categories[0]?.id || "cikolata", name: "Yeni ürün", desc: "", price: "0 ₺" }])
+                    update("menu.items", [...site.menu.items, { cat: site.menu.categories[0]?.id || "tatlilar", name: "Yeni ürün", desc: "Kontrol edilecek", price: "0,00 ₺", gramaj: "Kontrol edilecek", portion: null, allergens: null }])
                   }
                 >
                   Ürün ekle

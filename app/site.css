@@ -340,7 +340,7 @@
     .menu-cats {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
     }
-    .menu-cats[hidden], #menuCategoryView[hidden] { display: none !important; }
+    .menu-cats[hidden], #menuCategoryView[hidden], .menu-back[hidden] { display: none !important; }
     .menu-cat {
       display: flex; flex-direction: column; text-align: left;
       background: rgba(255,255,255,.03); color: var(--cream);
@@ -392,7 +392,48 @@
       overflow-wrap: anywhere;
     }
     .menu-item p { color: rgba(244, 237, 227, .78); font-size: 1rem; font-weight: 400; line-height: 1.55; }
+    .menu-item.is-match { background: rgba(196, 165, 116, .1); border-radius: 12px; padding-left: 10px; padding-right: 10px; }
+    .menu-item.is-dim { opacity: .42; }
+    .menu-gramaj { color: var(--gold) !important; font-size: .92rem !important; margin: 4px 0 6px; }
     .price { color: var(--gold); font-weight: 500; white-space: nowrap; padding-top: 6px; }
+    .menu-legal {
+      display: grid; gap: 4px; margin: 0 0 18px; padding: 12px 14px;
+      border: 1px solid rgba(212, 188, 138, .28); border-radius: 16px;
+      color: rgba(244, 237, 227, .9); font-size: .95rem; line-height: 1.5;
+    }
+    .menu-section .menu-legal, .menu-full .menu-legal { background: rgba(255,255,255,.03); }
+    .allergen-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .allergen-tag {
+      display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px;
+      border-radius: 999px; border: 1px solid rgba(212, 188, 138, .28);
+      color: rgba(244, 237, 227, .86); font-size: .78rem; letter-spacing: .02em;
+    }
+    .allergen-tag.pending { color: var(--gold); }
+    .allergen-tag.active { background: rgba(196, 165, 116, .2); border-color: var(--gold); }
+    .allergen-filters, .menu-cat-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px;
+    }
+    .allergen-chip {
+      min-height: 36px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid rgba(212, 188, 138, .28); color: var(--cream);
+      font-size: .82rem;
+    }
+    .allergen-chip.active, .allergen-chip:hover, .allergen-chip:focus-visible {
+      background: rgba(196, 165, 116, .18); border-color: var(--gold); color: var(--gold);
+    }
+    .allergen-legend {
+      margin-top: 28px; padding-top: 18px;
+      border-top: 1px solid rgba(244, 237, 227, .12);
+      color: rgba(244, 237, 227, .82);
+    }
+    .allergen-legend h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 500;
+      color: var(--cream); margin-bottom: 8px;
+    }
+    .allergen-legend p { margin-bottom: 12px; line-height: 1.6; }
+    .allergen-legend ol { padding-left: 20px; display: grid; gap: 6px; }
+    .allergen-legend li { line-height: 1.5; }
+    .qr-home-link { display: grid; place-items: center; text-decoration: none; }
     .menu-note { margin-top: 28px; font-size: 1rem; color: rgba(244, 237, 227, .72); line-height: 1.6; }
     .menu-more { display: flex; justify-content: center; margin-top: 36px; }
     .menu-full {
@@ -402,6 +443,7 @@
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
     .menu-full.open { display: block; }
+    .qr-menu-page.menu-full { display: block; position: relative; min-height: 100vh; }
     .menu-full-shell {
       width: min(1120px, 100%);
       margin: 0 auto;
@@ -750,7 +792,9 @@
       .menu-item { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 16px 0; }
       .menu-item h3 { font-size: 1.32rem; }
       .menu-item p { font-size: 1.02rem; }
-      .price { padding-top: 4px; font-size: 1.02rem; }
+      .price { padding-top: 4px; font-size: 1.02rem; white-space: normal; text-align: right; }
+      .allergen-filters { gap: 6px; }
+      .allergen-chip { min-height: 34px; font-size: .78rem; }
       .menu-more .btn { width: 100%; min-height: 48px; }
       .loc-info, .empty-reviews { padding: 24px 18px; border-radius: 20px; }
       .google-bar { flex-direction: column; align-items: stretch; padding: 18px; }
@@ -848,6 +892,8 @@
     @media print {
       .nav, .preloader, .float-actions, .to-top, .home, .hero, .marquee, .about, .pillars-section, .gallery, .reviews, .location, .insta, footer, .visit-wrap, .menu-section, .menu-full-close { display: none !important; }
       .menu-full { display: block !important; position: static; background: white; color: black; padding: 20px; }
-      .menu-cats, .menu-search, .menu-back { display: none; }
+      .menu-cats, .menu-search, .menu-back, .allergen-filters { display: none; }
+      .menu-legal, .allergen-legend, .menu-item p, .menu-gramaj, .allergen-tag, .price { color: black !important; }
+      .qr-menu-page .menu-full-close { display: none !important; }
     }
   
